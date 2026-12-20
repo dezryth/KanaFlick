@@ -4,6 +4,8 @@
 
 Kana Flick is a Japanese typing trainer for iOS and Android built with C# and .NET MAUI. It uses the Japanese flick keyboard on your phone, so the gestures you practice are the ones you use to send a message.
 
+This mobile app inspired [KanaFlickWeb](https://github.com/dezryth/KanaFlickWeb), which you can use for free at [kanaflick.com](https://kanaflick.com).
+
 <img src="docs/screenshots/ios-practice.png" width="280" alt="Practice on the iPhone 17 simulator showing 語彙, its reading ごい, and the definition vocabulary, glossary">
 
 ## How it works
