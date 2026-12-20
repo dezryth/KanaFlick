@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+	xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+	xmlns:local="clr-namespace:KanaFlick"
+	FlyoutBehavior="Disabled"
+	x:Class="KanaFlick.AppShell">
+	<FlyoutItem
+		Title="Main Page">
+		<ShellContent
+			ContentTemplate="{DataTemplate local:MainPage}" />
+	</FlyoutItem>
+	<FlyoutItem
+		Title="Practice Page">
+		<ShellContent
+			ContentTemplate="{DataTemplate local:PracticePage}" />
+	</FlyoutItem>
+</Shell>

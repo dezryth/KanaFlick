@@ -1,0 +1,178 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	
+	<PropertyGroup>
+		<TargetFrameworks>net10.0-android</TargetFrameworks>
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('osx'))">net10.0-android;net10.0-ios</TargetFrameworks>
+
+		<OutputType>Exe</OutputType>
+		<RootNamespace>KanaFlick</RootNamespace>
+		<UseMaui>true</UseMaui>
+        
+		<SingleProject>true</SingleProject>
+		<ImplicitUsings>enable</ImplicitUsings>
+
+		<!-- Force 64 architecure for iOS emulator -->
+		<ForceSimulatorX64ArchitectureInIDE>true</ForceSimulatorX64ArchitectureInIDE>
+
+		<!-- Display name -->
+		<ApplicationTitle>KanaFlick</ApplicationTitle>
+		<ApplicationDisplayVersion>1.0.3</ApplicationDisplayVersion>
+		<ApplicationVersion>3</ApplicationVersion>
+
+		<!-- App Identifier -->
+		<ApplicationId>com.scottrchristian.kanaflick</ApplicationId>
+		<ApplicationIdGuid>72e4b7c8-a3e3-4828-ae54-e9a40304ec22</ApplicationIdGuid>		
+
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">16.1</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
+		<TargetPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">36.0</TargetPlatformVersion>
+		<PackageIcon>appicon.png</PackageIcon>
+	</PropertyGroup>
+
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
+	<PropertyGroup Condition="'$(TargetFramework)'=='net10.0-ios'">
+		<ProvisioningType>manual</ProvisioningType>
+		<CodesignProvision></CodesignProvision>
+		<CodesignKey>iPhone Developer</CodesignKey>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net10.0-android|AnyCPU'">
+	  <AndroidKeyStore>False</AndroidKeyStore>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net10.0-android|AnyCPU'">
+	  <AndroidKeyStore>False</AndroidKeyStore>
+	  <AndroidLinkTool>r8</AndroidLinkTool>
+	</PropertyGroup>
+
+    <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0-android' and '$(Configuration)' == 'Release'">
+        <AndroidCreatePackagePerAbi>true</AndroidCreatePackagePerAbi>
+        <DebugSymbols>true</DebugSymbols>
+        <DebugType>full</DebugType>
+    </PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.130" />
+
+		<!-- App Icon -->
+
+		<!-- Splash Screen -->
+		<MauiSplashScreen Condition="'$(TargetFramework)' == 'net10.0-android'" Include="Resources\Images\kanaflicklogosimple.png" Color="#FFAC43" BaseSize="128,128" />
+		<MauiSplashScreen Condition="'$(TargetFramework)' == 'net10.0-ios'" Include="Resources\Splash\kanaflickcircle.png" Color="#FFAC43" BaseSize="128,128" />
+
+		<!-- Images -->
+		<MauiImage Include="Resources\Images\sunset.jpg" />
+
+		<!-- Custom Fonts -->
+		<MauiFont Include="Resources\Fonts\*" />
+
+		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
+		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+		<PackageReference Include="Plugin.MauiMTAdmob" Version="3.1.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<AndroidResource Remove="KanaFlick.Library\**" />
+		<AndroidResource Remove="Platforms\Android\Classes\**" />
+		<Compile Remove="KanaFlick.Library\**" />
+		<Compile Remove="Platforms\Android\Classes\**" />
+		<EmbeddedResource Remove="KanaFlick.Library\**" />
+		<EmbeddedResource Remove="Platforms\Android\Classes\**" />
+		<MauiCss Remove="KanaFlick.Library\**" />
+		<MauiCss Remove="Platforms\Android\Classes\**" />
+		<MauiXaml Remove="KanaFlick.Library\**" />
+		<MauiXaml Remove="Platforms\Android\Classes\**" />
+		<None Remove="KanaFlick.Library\**" />
+		<None Remove="Platforms\Android\Classes\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Remove="Resources\AppIcon\appicon.png" />
+        <None Remove="Resources\Images\kanaflicklogo.png" />
+    </ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+		<PackageReference Include="Microsoft.Maui.Core" Version="10.0.130" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+		<PackageReference Include="Plugin.InAppBilling" Version="11.0.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Update="Xamarin.AndroidX.Compose.Runtime.Annotation.Jvm" ExcludeAssets="all" />
+	</ItemGroup>
+
+	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
+		<PackageReference Include="Xamarin.AndroidX.AppCompat" Version="1.8.0" />
+		<PackageReference Include="Xamarin.AndroidX.AppCompat.AppCompatResources" Version="1.8.0" />
+		<PackageReference Include="Xamarin.AndroidX.Tracing.Tracing" Version="2.0.5" />
+		<PackageReference Include="Xamarin.AndroidX.Tracing.Tracing.Ktx" Version="2.0.5" />
+		<PackageReference Include="Xamarin.AndroidX.Lifecycle.Process" Version="2.11.0.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\KanaFlick.Library\KanaFlick.Library.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Update="MainPage.xaml.cs">
+			<DependentUpon>MainPage.xaml</DependentUpon>
+		</Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+		<MauiImage Update="Resources\Images\kanaflicklogo.png">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</MauiImage>
+	</ItemGroup>
+
+	<ItemGroup>
+		<MauiXaml Update="MainPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="PracticePage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+		<MauiXaml Update="SettingsPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <PackageReference Update="Microsoft.Maui.Controls.Compatibility" Version="10.0.130" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="Platforms\Android\Resources\mipmap-hdpi\" />
+	  <Folder Include="Platforms\Android\Resources\mipmap-mdpi\" />
+	  <Folder Include="Platforms\Android\Resources\mipmap-xhdpi\" />
+	  <Folder Include="Platforms\Android\Resources\mipmap-xxhdpi\" />
+	  <Folder Include="Platforms\Android\Resources\mipmap-xxxhdpi\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiIcon Include="Resources\AppIcon\appicon.png">
+	    <Pack>True</Pack>
+	    <PackagePath>\</PackagePath>
+	  </MauiIcon>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Update="Resources\Images\kanaflicklogosimple.png">
+	    <Pack>True</Pack>
+	    <PackagePath>\</PackagePath>
+	  </None>
+	</ItemGroup>
+
+</Project>
+
+

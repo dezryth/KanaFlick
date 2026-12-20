@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:KanaFlick.Library.Classes;assembly=KanaFlick.Library"
+             xmlns:admob="clr-namespace:Plugin.MauiMtAdmob.Controls;assembly=Plugin.MauiMtAdmob"
+             x:Class="KanaFlick.MainPage" Shell.NavBarIsVisible="False" SafeAreaEdges="Container">
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView>
+            <VerticalStackLayout Padding="20,12,20,20" Spacing="16" MaximumWidthRequest="600">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="11">
+                    <Border BackgroundColor="#BB402A" StrokeThickness="0" StrokeShape="RoundRectangle 12"
+                            WidthRequest="42" HeightRequest="42" VerticalOptions="Center">
+                        <Label Text="あ" FontSize="26" FontAutoScalingEnabled="False" TextColor="White"
+                               HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                    </Border>
+                    <Label Grid.Column="1" Text="Kana Flick" Style="{StaticResource Heading}" FontSize="29"
+                           VerticalOptions="Center" SemanticProperties.HeadingLevel="Level1" />
+                    <Button Grid.Column="2" Text="Settings" Style="{StaticResource Link}" Clicked="OnSettingsClicked" />
+                </Grid>
+                <Border StrokeThickness="0" StrokeShape="RoundRectangle 22" HeightRequest="176">
+                    <Image Source="sunset.jpg" Aspect="AspectFill" />
+                </Border>
+                <Label Text="Choose a session" Style="{StaticResource Heading}" Margin="0,6,0,0" />
+                <Border StrokeThickness="0" BackgroundColor="#BB402A" StrokeShape="RoundRectangle 20">
+                    <Grid>
+                        <Grid Padding="18,17" ColumnDefinitions="44,*,Auto" ColumnSpacing="14" InputTransparent="True" AutomationProperties.IsInAccessibleTree="False">
+                            <Path Data="M3,21 L4,16 L17,3 Q19,1 21,3 Q23,5 21,7 L8,20 Z M15,5 L19,9 M4,16 L8,20 M13,21 H22"
+                                  Stroke="White" StrokeThickness="1.8" Scale="1.35" HorizontalOptions="Center" VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="Practice" Style="{StaticResource Heading}" TextColor="White" />
+                                <Label Text="Type at your own pace" TextColor="White" FontSize="15" />
+                            </VerticalStackLayout>
+                            <Path Grid.Column="2" Data="M1,1 L8,8 L1,15" Stroke="White" StrokeThickness="2.5" VerticalOptions="Center" />
+                        </Grid>
+                        <Button BackgroundColor="Transparent" SemanticProperties.Description="Practice, type at your own pace" Clicked="OnPracticeClicked" />
+                    </Grid>
+                </Border>
+                <Border StrokeThickness="0" BackgroundColor="#283452" StrokeShape="RoundRectangle 20">
+                    <Grid>
+                        <Grid Padding="18,17" ColumnDefinitions="44,*,Auto" ColumnSpacing="14" InputTransparent="True" AutomationProperties.IsInAccessibleTree="False">
+                            <Path Data="M6,3 H18 V9 C18,18 6,18 6,9 Z M6,5 H2 Q2,12 7,12 M18,5 H22 Q22,12 17,12 M12,16 V21 M7,21 H17"
+                                  Stroke="#FFD28B" StrokeThickness="1.8" Scale="1.4" HorizontalOptions="Center" VerticalOptions="Center" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="Ranked" Style="{StaticResource Heading}" TextColor="White" />
+                                <Label Text="Race to 60 characters" TextColor="#E2E8FF" FontSize="15" />
+                            </VerticalStackLayout>
+                            <Path Grid.Column="2" Data="M1,1 L8,8 L1,15" Stroke="White" StrokeThickness="2.5" VerticalOptions="Center" />
+                        </Grid>
+                        <Button BackgroundColor="Transparent" SemanticProperties.Description="Ranked, race to 60 characters" Clicked="OnRankedClicked" />
+                    </Grid>
+                </Border>
+                <Border Style="{StaticResource Panel}" Margin="0,6,0,0">
+                    <VerticalStackLayout Spacing="9">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                            <Label Text="Personal bests" Style="{StaticResource Heading}" FontSize="18" VerticalOptions="Center" />
+                            <Button Grid.Column="1" Text="How ranks work" Style="{StaticResource Link}" FontSize="14" Clicked="OnRanksClicked" />
+                        </Grid>
+                        <VerticalStackLayout x:Name="TopRecordsSection" Spacing="8">
+                            <BindableLayout.EmptyView>
+                                <Label Text="Finish a ranked session to see your speed and rank here." Style="{StaticResource Caption}" />
+                            </BindableLayout.EmptyView>
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:CpmRecord">
+                                    <Grid ColumnDefinitions="*,Auto,*" ColumnSpacing="8">
+                                        <Label Text="{Binding Date, StringFormat='{0:d}'}" />
+                                        <Label Grid.Column="1" Text="{Binding Cpm, StringFormat='{0:F1} CPM'}" FontAttributes="Bold" />
+                                        <Label Grid.Column="2" Text="{Binding Rank}" HorizontalTextAlignment="End" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+                <Button Text="Japanese keyboard setup" Style="{StaticResource Link}" Clicked="OnHelpClicked" />
+            </VerticalStackLayout>
+        </ScrollView>
+        <admob:MTAdView Grid.Row="1" x:Name="MainBannerAd" HeightRequest="50" HorizontalOptions="Center"
+                        AdSize="Banner" AdsLoaded="OnMainBannerAdsLoaded" AdsFailedToLoad="OnMainBannerAdsFailedToLoad" IsVisible="False" />
+    </Grid>
+</ContentPage>

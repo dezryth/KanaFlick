@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:KanaFlick.Library.Classes;assembly=KanaFlick.Library"
+             x:Class="KanaFlick.RanksPage" Title="How ranks work" SafeAreaEdges="Container">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16" MaximumWidthRequest="600">
+            <Label Text="Can you reach S?" Style="{StaticResource Heading}" FontSize="28" SemanticProperties.HeadingLevel="Level1" />
+            <Label Text="Your grade comes from your speed in characters per minute (CPM). Drag the slider to see what happens when you type 60 kana faster or slower." Style="{StaticResource Caption}" />
+            <Border StrokeThickness="0" StrokeShape="RoundRectangle 22" BackgroundColor="#283452" Padding="20">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <VerticalStackLayout VerticalOptions="Center" Spacing="3">
+                            <Label x:Name="ExampleTime" TextColor="#E2E8FF" FontSize="16" />
+                            <Label x:Name="ExampleSpeed" Style="{StaticResource Heading}" FontSize="26" TextColor="White" />
+                        </VerticalStackLayout>
+                        <Border Grid.Column="1" StrokeThickness="0" BackgroundColor="#FFD28B" Padding="14,6"
+                                MinimumWidthRequest="76" StrokeShape="RoundRectangle 18">
+                            <Label x:Name="ExampleGrade" FontSize="38" FontAttributes="Bold" TextColor="#20263B"
+                                   HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                        </Border>
+                    </Grid>
+                    <Slider x:Name="SpeedSlider" Maximum="180" Value="155" MinimumHeightRequest="44"
+                            ThumbColor="#FFD28B" MinimumTrackColor="#FFD28B" MaximumTrackColor="#8792AE"
+                            SemanticProperties.Description="Typing speed for 60 kana" />
+                    <Grid ColumnDefinitions="*,*">
+                        <Label Text="🐢 Slower" TextColor="White" />
+                        <Label Grid.Column="1" Text="Faster 🐇" TextColor="White" HorizontalTextAlignment="End" />
+                    </Grid>
+                    <Label x:Name="ExampleHint" TextColor="#FFD28B" FontAttributes="Bold" FontSize="16" />
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource Panel}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="The rank ladder" Style="{StaticResource Heading}" />
+                    <Label x:Name="Best" Style="{StaticResource Caption}" />
+                    <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{x:Static models:RankGrade.All}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:RankGrade">
+                                <Grid ColumnDefinitions="46,*,Auto" ColumnSpacing="12">
+                                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 10" Padding="4,6"
+                                            BackgroundColor="{AppThemeBinding Light=#F4EDE6, Dark=#393D49}">
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border" Binding="{Binding Grade}" Value="S">
+                                                <Setter Property="BackgroundColor" Value="#FFD28B" />
+                                            </DataTrigger>
+                                        </Border.Triggers>
+                                        <Label Text="{Binding Grade}" FontAttributes="Bold" HorizontalTextAlignment="Center" FontSize="16">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding Grade}" Value="S">
+                                                    <Setter Property="TextColor" Value="#20263B" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
+                                    </Border>
+                                    <ProgressBar Grid.Column="1" Progress="{Binding Fraction}" VerticalOptions="Center"
+                                                 ProgressColor="{AppThemeBinding Light=#BB402A, Dark=#FFAB92}" />
+                                    <Label Grid.Column="2" Text="{Binding MinimumCpm, StringFormat='{0}+ CPM'}" VerticalOptions="Center" FontAttributes="Bold" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+            <Label Text="What counts?" Style="{StaticResource Heading}" />
+            <Label Text="Ranked ends when you finish the word that takes you to 60 characters or more. Every kana in that last word counts." Style="{StaticResource Caption}" />
+            <Label Text="The clock runs from your first keystroke and stops during pauses. Fixing a typo costs time, with no extra penalty." Style="{StaticResource Caption}" />
+            <Label Text="CPM = correct characters × 60 ÷ active seconds. Your grade uses the full score before rounding." Style="{StaticResource Caption}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
